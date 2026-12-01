@@ -42,7 +42,7 @@ Os projetos próprios são desenvolvidos com times de agentes de IA em papéis s
 
 - Tecnólogo em Ciência de Dados, Anhanguera Educação (2025 a 2027, em andamento)
 - Tecnólogo em Análise e Desenvolvimento de Sistemas, Faculdade Impacta (2023 a 2026, em andamento)
-- Certificações: Business Intelligence e Big Data & Analytics (FIAP, 2025), Programação em T-SQL (Faculdade Impacta, 2025), SQL com Google BigQuery (Udemy, 2024), Introduction to Large Language Models e Introduction to Generative AI (Google Cloud Skills Boost, 2024)
+- Certificações: Claude Code 101 e AI Fluency: Framework & Foundations (Anthropic, 2026), Business Intelligence e Big Data & Analytics (FIAP, 2025), Programação em T-SQL (Faculdade Impacta, 2025), SQL com Google BigQuery (Udemy, 2024), Introduction to Large Language Models e Introduction to Generative AI (Google Cloud Skills Boost, 2024)
 
 ## Documentos
 
