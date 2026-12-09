@@ -98,7 +98,7 @@ if (visitas && window.fetch) {
 // Entradas ao rolar: marca cada bloco com is-visto quando ele chega à tela.
 // A lista de seletores é a mesma usada em site.css.
 if (raiz.classList.contains('anima')) {
-    const blocos = '.secao__cabeca, .caso, .legenda, .ferramentas > div, .textos li, .textos__mais, .formacao__grau, .formacao__cursos > div, .contato > *, .estudo__bloco, .estudo__decisao, .arquitetura__camada';
+    const blocos = '.secao__cabeca, .caso, .casos-lista__item, .legenda, .ferramentas > div, .textos li, .textos__mais, .formacao__grau, .formacao__cursos > div, .contato > *, .estudo__bloco, .estudo__decisao, .arquitetura__camada';
 
     const aoEntrar = new IntersectionObserver((entradas, observador) => {
         let ordem = 0;
