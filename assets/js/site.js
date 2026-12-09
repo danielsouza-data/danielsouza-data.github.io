@@ -83,7 +83,8 @@ if (visitas && window.fetch) {
             .then((resposta) => (resposta.ok ? resposta.json() : Promise.reject(resposta.status)));
     const contador = (caminho) =>
         ler(`https://danielsouza.goatcounter.com/counter/${caminho}.json`).then(({ count }) => numero(count));
-    const copia = () => ler('assets/data/visitas.json', { cache: 'no-cache' }).then(({ total }) => numero(total));
+    const copiaUrl = visitas.dataset.visitasSrc || 'assets/data/visitas.json';
+    const copia = () => ler(copiaUrl, { cache: 'no-cache' }).then(({ total }) => numero(total));
 
     Promise.allSettled([contador('TOTAL'), contador('%2F'), copia()]).then((resultados) => {
         const total = Math.max(0, ...resultados.map((r) => (r.status === 'fulfilled' ? r.value : 0)));
@@ -97,7 +98,7 @@ if (visitas && window.fetch) {
 // Entradas ao rolar: marca cada bloco com is-visto quando ele chega à tela.
 // A lista de seletores é a mesma usada em site.css.
 if (raiz.classList.contains('anima')) {
-    const blocos = '.secao__cabeca, .caso, .legenda, .ferramentas > div, .textos li, .textos__mais, .formacao__grau, .formacao__cursos > div, .contato > *';
+    const blocos = '.secao__cabeca, .caso, .legenda, .ferramentas > div, .textos li, .textos__mais, .formacao__grau, .formacao__cursos > div, .contato > *, .estudo__bloco, .estudo__decisao, .arquitetura__camada';
 
     const aoEntrar = new IntersectionObserver((entradas, observador) => {
         let ordem = 0;

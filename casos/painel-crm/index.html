@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Painel executivo de CRM e atribuição | Estudo de caso | Daniel Souza</title>
+    <meta name="description" content="Estudo de caso do painel executivo de CRM e atribuição construído na Cogna Educação: arquitetura em camadas, decisões técnicas, uso de agentes de IA sob revisão cruzada e resultados qualitativos.">
+    <meta name="author" content="Daniel Souza dos Santos">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#0E1730">
+    <link rel="canonical" href="https://danielsouza-data.github.io/casos/painel-crm/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Daniel Souza">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://danielsouza-data.github.io/casos/painel-crm/">
+    <meta property="og:title" content="Painel executivo de CRM e atribuição | Estudo de caso">
+    <meta property="og:description" content="Arquitetura em camadas, atribuição multicanal, decisões técnicas e desenvolvimento com time de agentes de IA na Cogna Educação.">
+    <meta property="og:image" content="https://danielsouza-data.github.io/assets/img/projetos/crm-analytics.webp">
+    <meta property="og:image:alt" content="Ilustração conceitual em fundo azul-escuro de um painel executivo de CRM Analytics com funil de conversão e gráficos, sem dados reais.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Painel executivo de CRM e atribuição | Estudo de caso">
+    <meta name="twitter:description" content="Arquitetura em camadas, atribuição multicanal, decisões técnicas e desenvolvimento com time de agentes de IA na Cogna Educação.">
+    <meta name="twitter:image" content="https://danielsouza-data.github.io/assets/img/projetos/crm-analytics.webp">
+
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/site.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": "https://danielsouza-data.github.io/casos/painel-crm/#estudo",
+                "headline": "Painel executivo de CRM e atribuição",
+                "description": "Estudo de caso do painel executivo de CRM e atribuição construído para a Central de Relacionamento da Cogna Educação.",
+                "inLanguage": "pt-BR",
+                "datePublished": "2026-12-09T12:00:00-03:00",
+                "dateModified": "2026-12-09T12:00:00-03:00",
+                "author": { "@id": "https://danielsouza-data.github.io/#daniel" },
+                "publisher": { "@id": "https://danielsouza-data.github.io/#daniel" },
+                "isPartOf": { "@id": "https://danielsouza-data.github.io/#site" },
+                "mainEntityOfPage": "https://danielsouza-data.github.io/casos/painel-crm/",
+                "image": "https://danielsouza-data.github.io/assets/img/projetos/crm-analytics.webp"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Portfólio",
+                        "item": "https://danielsouza-data.github.io/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Painel executivo de CRM e atribuição",
+                        "item": "https://danielsouza-data.github.io/casos/painel-crm/"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+    <script>
+        (function () {
+            var raiz = document.documentElement;
+            try {
+                if (localStorage.getItem('tema') === 'light') raiz.dataset.theme = 'light';
+            } catch (e) { }
+
+            raiz.classList.add('js');
+
+            if ('IntersectionObserver' in window) {
+                raiz.classList.add('anima');
+            }
+            setTimeout(function () {
+                if (!window.sitePronto) raiz.classList.remove('anima', 'js');
+            }, 3000);
+        })();
+    </script>
+</head>
+
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="progresso" aria-hidden="true"></div>
+
+    <header class="topo" id="topo">
+        <a class="topo__nome" href="../../">Daniel Souza</a>
+        <nav class="topo__nav" aria-label="Seções do estudo de caso">
+            <ul>
+                <li><a href="#contexto">Contexto</a></li>
+                <li><a href="#arquitetura">Arquitetura</a></li>
+                <li><a href="#decisoes">Decisões</a></li>
+                <li><a href="#ia-no-processo">IA no processo</a></li>
+                <li><a href="#resultados">Resultados</a></li>
+                <li><a href="#stack">Stack</a></li>
+            </ul>
+        </nav>
+        <button class="botao botao--contorno topo__tema" type="button" data-tema>Modo claro</button>
+        <a class="botao botao--contorno topo__cv" href="../../#projetos">Voltar ao portfólio</a>
+    </header>
+
+    <main id="conteudo">
+        <section class="abertura abertura--estudo" id="inicio">
+            <div class="abertura__texto">
+                <h1>
+                    <span class="abertura__nome">Estudo de caso · Cogna Educação · 2026</span>
+                    Painel executivo de CRM e atribuição
+                </h1>
+                <p class="abertura__resumo">
+                    Aplicação full-stack em produção para a liderança da Central de Relacionamento da Cogna.
+                    Unifica os disparos de mensageria multicanal (e-mail, SMS, WhatsApp e push) com o funil
+                    comercial no BigQuery para atribuir conversões ao CRM sem cruzamentos manuais — projetada
+                    e evoluída com um time de agentes de IA sob revisão cruzada e aprovação humana.
+                </p>
+                <div class="abertura__acoes">
+                    <a class="botao botao--cheio" href="#arquitetura">Ver arquitetura</a>
+                    <a class="botao botao--contorno" href="../../#projetos">Todos os projetos</a>
+                </div>
+            </div>
+
+            <img class="estudo__capa" src="../../assets/img/projetos/crm-analytics.webp" width="1600" height="900" alt="Ilustração conceitual em fundo azul-escuro com o título CRM Analytics, um funil de conversão e uma janela de painel com indicadores e gráficos, sem dados reais.">
+        </section>
+
+        <section class="secao" id="contexto" aria-labelledby="contexto-titulo">
+            <div class="secao__cabeca">
+                <h2 id="contexto-titulo">Contexto, problema e papel</h2>
+                <p>Por que o painel precisou existir e o que ficou sob minha responsabilidade de ponta a ponta.</p>
+            </div>
+
+            <div class="estudo__grade">
+                <article class="estudo__bloco">
+                    <h3>O problema</h3>
+                    <p>
+                        Os dados de disparo e engajamento ficavam na plataforma de mensageria, enquanto as etapas
+                        de captação (inscritos, aprovados, aceites, matriculados e receita) viviam no data warehouse
+                        corporativo. Para responder quanto de cada conversão vinha das réguas de CRM — por canal,
+                        segmento e ciclo de captação — o time precisava cruzar fontes manualmente.
+                    </p>
+                    <p>
+                        Além do esforço recorrente, regras distintas entre planilhas e definições pouco padronizadas
+                        de nomenclatura dificultavam a leitura executiva e a alocação de investimento entre canais.
+                    </p>
+                </article>
+
+                <article class="estudo__bloco">
+                    <h3>Meu papel</h3>
+                    <ul>
+                        <li>Concepção do produto, da arquitetura de dados em camadas e da modelagem do datamart analítico.</li>
+                        <li>Definição e validação das regras de negócio, da atribuição de conversões e da taxonomia junto à área de CRM.</li>
+                        <li>Desenho e orquestração do fluxo multiagente (papéis, contexto, critérios de revisão cruzada e validação automatizada).</li>
+                        <li>Aprovação humana de toda operação sensível em banco de dados, segurança, paridade contra fontes oficiais e deploy em produção.</li>
+                    </ul>
+                </article>
+            </div>
+
+            <p class="estudo__nota">
+                Nota de confidencialidade: este estudo descreve arquitetura, decisões de engenharia e processo de trabalho.
+                Volumes, receitas, taxas, metas, fornecedor de mensageria, estruturas internas de banco e acessos corporativos foram omitidos.
+            </p>
+        </section>
+
+        <section class="secao" id="arquitetura" aria-labelledby="arquitetura-titulo">
+            <div class="secao__cabeca">
+                <h2 id="arquitetura-titulo">Solução e arquitetura</h2>
+                <p>O caminho completo do dado: da coleta diária automatizada até a leitura executiva com baixa latência e controle de acesso no banco.</p>
+            </div>
+
+            <ol class="fluxo" aria-label="Fluxo de ponta a ponta do painel de CRM">
+                <li data-tipo="fonte"><strong>Fontes corporativas</strong><span>API de mensageria multicanal e funil comercial no BigQuery</span></li>
+                <li data-tipo="camada"><strong>Orquestração diária</strong><span>Disparo agendado aciona carga e atribuição no GitHub Actions</span></li>
+                <li data-tipo="camada"><strong>Camadas no Postgres</strong><span>Raw idempotente, staging padronizada e analytics pré-agregado</span></li>
+                <li data-tipo="camada"><strong>Aplicação e cache</strong><span>Next.js App Router com cache diário e aquecimento automático</span></li>
+                <li data-tipo="entrega"><strong>Painel executivo</strong><span>Visão Executiva, CRM, Canais, ROI, Franquia, Fórum e Taxonomia</span></li>
+            </ol>
+
+            <div class="arquitetura" aria-label="Camadas da arquitetura">
+                <article class="arquitetura__camada">
+                    <span class="arquitetura__rotulo">Camada de ingestão</span>
+                    <h3>Coleta diária desacoplada</h3>
+                    <ul>
+                        <li>Um agendador leve na Vercel dispara o fluxo principal no GitHub Actions, com agendamento reserva nativo caso o disparo falhe.</li>
+                        <li>Ingestão diária dos eventos de mensageria (e-mail, SMS, WhatsApp e push) em processo único, respeitando o limite de taxa compartilhado pela conta na API.</li>
+                        <li>Sincronização incremental de atribuição em janela móvel e do funil de captação a partir do Google BigQuery, seguida por conferência automática contra números oficiais.</li>
+                    </ul>
+                </article>
+
+                <article class="arquitetura__camada">
+                    <span class="arquitetura__rotulo">Camada de dados</span>
+                    <h3>Datamart em camadas no PostgreSQL</h3>
+                    <ul>
+                        <li>Separação clara entre dados brutos com retenção curta, camada de staging padronizada e camada analítica com funções de agregação no servidor.</li>
+                        <li>Tabela mensal pré-agregada recalculada apenas para os meses afetados pela carga, preservando a leitura rápida no modo mês e no modo ciclo semestral.</li>
+                        <li>Retenção controlada nas tabelas de maior volume para manter o banco dentro da cota do plano sem perder histórico operacional relevante.</li>
+                    </ul>
+                </article>
+
+                <article class="arquitetura__camada">
+                    <span class="arquitetura__rotulo">Camada de aplicação</span>
+                    <h3>Server Components, cache e padronização</h3>
+                    <ul>
+                        <li>Separação em camadas de repositório (acesso a dados), serviço (orquestração e regras de negócio) e builders puros (agregações testáveis).</li>
+                        <li>Cache de servidor com chave vinculada ao commit do deploy e aquecimento automático em blocos após a carga diária e após cada publicação em produção.</li>
+                        <li>Layout corporativo unificado com barra lateral recolhível, filtros imediatos, exportação CSV protegida e tour guiado interativo.</li>
+                    </ul>
+                </article>
+
+                <article class="arquitetura__camada arquitetura__camada--destaque">
+                    <span class="arquitetura__rotulo">Camada de produto e segurança</span>
+                    <h3>Telas de decisão com acesso fechado</h3>
+                    <ul>
+                        <li>Telas dedicadas: Visão Executiva (grade por etapa do funil com base ativável, cobertura de CRM e média de abordagens), CRM Analytics com drilldown por comunicação, Canais, ROI, Franquia, Fórum de Receita, Taxonomia, Regras de Negócio e Administração.</li>
+                        <li>Autenticação corporativa com validação de domínio no servidor, proteção anti-bot no login, allowlist administrativa e Row Level Security em toda política de leitura e escrita.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao" id="decisoes" aria-labelledby="decisoes-titulo">
+            <div class="secao__cabeca">
+                <h2 id="decisoes-titulo">Decisões técnicas</h2>
+                <p>Escolhas nascidas de gargalos reais de produção, limites de plataforma e exigência de consistência nos números.</p>
+            </div>
+
+            <div class="estudo__decisoes">
+                <article class="estudo__decisao">
+                    <h3>Substituição de views materializadas por tabela mensal e funções SQL</h3>
+                    <p>
+                        O refresh de views materializadas via API estourava o tempo limite de execução e deixava as telas
+                        silenciosamente defasadas. A solução foi remover as views materializadas e adotar funções de
+                        agregação no PostgreSQL apoiadas por uma tabela mensal pré-agregada, recalculada apenas nos meses
+                        tocados pela rotina diária — eliminando refresh manual, acelerando o modo ciclo e liberando espaço em disco.
+                    </p>
+                </article>
+
+                <article class="estudo__decisao">
+                    <h3>Cache defensivo que nunca grava erro como vazio</h3>
+                    <p>
+                        Toda leitura cacheada passa por uma camada única com aviso de payload próximo ao teto do framework,
+                        sem cache aninhado e sem cookies dentro da função cacheada. Se uma leitura falha, o sistema tenta
+                        novamente e, persistindo o erro, lança exceção em vez de gravar uma lista vazia que ficaria presa no cache o dia inteiro.
+                    </p>
+                </article>
+
+                <article class="estudo__decisao">
+                    <h3>Carga pesada no GitHub Actions, disparo leve na Vercel</h3>
+                    <p>
+                        Executar a ingestão completa e a atribuição dentro de uma função serverless esbarrava no tempo máximo
+                        de execução. O agendador da Vercel ficou responsável apenas por acionar o workflow no GitHub Actions,
+                        onde a rotina completa roda de forma serializada para não disparar o limitador de taxa da API externa.
+                    </p>
+                </article>
+
+                <article class="estudo__decisao">
+                    <h3>Funil oficial no data warehouse e atribuição em janela móvel</h3>
+                    <p>
+                        Inscritos, aprovados, aceites, matriculados e receita vêm exclusivamente do BigQuery — nunca das
+                        contagens internas da ferramenta de mensageria. A atribuição cruza último clique e toques assistidos
+                        em janela móvel reprocessada diariamente, com reconciliação entre ciclo corrente e base histórica e
+                        suporte ao critério de ciclo de origem no Fórum de Receita.
+                    </p>
+                </article>
+
+                <article class="estudo__decisao">
+                    <h3>Segurança aplicada no banco, não apenas na interface</h3>
+                    <p>
+                        O controle de acesso foi reforçado diretamente no PostgreSQL via Row Level Security vinculada à
+                        allowlist corporativa, bloqueando políticas permissivas por construção. No cliente e no servidor,
+                        exportações CSV neutralizam fórmulas maliciosas e o relatório de uso exclui contas de teste e administradores.
+                    </p>
+                </article>
+
+                <article class="estudo__decisao">
+                    <h3>Taxonomia auditável e Regras de Negócio dentro do produto</h3>
+                    <p>
+                        Em vez de espalhar notas soltas nas telas ou manter documentação separada do sistema, o painel
+                        incorpora um módulo de conformidade de taxonomia (com exportação de itens fora do padrão e sugestão
+                        de ajuste) e uma página de Regras de Negócio que centraliza o critério de cada indicador.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao" id="ia-no-processo" aria-labelledby="ia-titulo">
+            <div class="secao__cabeca">
+                <h2 id="ia-titulo">Uso de IA e agentes no desenvolvimento</h2>
+                <p>Como o projeto foi construído e mantido com um time multiagente sem abrir mão de rastreabilidade, segurança e revisão humana.</p>
+            </div>
+
+            <div class="estudo__grade">
+                <article class="estudo__bloco">
+                    <h3>Time de agentes com papéis separados</h3>
+                    <ul>
+                        <li><strong>Maestro:</strong> recebe a demanda, escreve o briefing em arquivo, delega aos especialistas, confere o resultado e roda a validação local.</li>
+                        <li><strong>Especialistas de construção:</strong> agentes distintos para backend/dados (BigQuery, PostgreSQL, cache) e para interface/componentes.</li>
+                        <li><strong>Revisão cruzada entre modelos:</strong> um revisor independente, em modelo diferente do autor, audita lógica, segurança e aderência ao briefing em modo somente leitura.</li>
+                        <li><strong>Entrega e aprovação humana:</strong> entregas por branch com histórico limpo; operações sensíveis de banco, backfill, merge e deploy exigem aprovação explícita do Daniel.</li>
+                    </ul>
+                </article>
+
+                <article class="estudo__bloco">
+                    <h3>Engenharia de contexto e barreiras de qualidade</h3>
+                    <ul>
+                        <li>Regras operacionais, decisões consolidadas e armadilhas centralizadas em um único arquivo de instruções, apoiadas por estado aberto curto e histórico cumulativo.</li>
+                        <li>Grafo de conhecimento do código atualizado por hook local para orientar buscas arquiteturais sem desperdício de contexto.</li>
+                        <li>Validação automatizada local cobrindo checagem estrita de tipos, lint com limite de tamanho por arquivo, testes unitários, build e testes ponta a ponta em navegador isolado.</li>
+                        <li>Mudanças de cálculo exigem prova real de paridade contra a versão anterior no banco antes de subir — teste de texto da consulta não substitui execução real.</li>
+                    </ul>
+                </article>
+            </div>
+
+            <p class="estudo__nota">
+                Critério de produto sobre IA: os agentes aceleraram arquitetura, implementação, testes e documentação,
+                mas os rankings de campanhas e os textos analíticos exibidos à liderança foram mantidos determinísticos
+                (calculados diretamente dos dados), garantindo previsibilidade total na leitura executiva.
+            </p>
+        </section>
+
+        <section class="secao" id="resultados" aria-labelledby="resultados-titulo">
+            <div class="secao__cabeca">
+                <h2 id="resultados-titulo">Resultados qualitativos e aprendizados</h2>
+                <p>O efeito prático para a operação de CRM e o que o projeto consolidou sobre engenharia de dados e IA aplicada.</p>
+            </div>
+
+            <div class="estudo__grade">
+                <article class="estudo__bloco">
+                    <h3>Resultados para a operação</h3>
+                    <ul>
+                        <li>Fim do cruzamento manual em planilhas entre os disparos da plataforma de mensageria e a captação comercial.</li>
+                        <li>Visibilidade executiva unificada por etapa do funil, canal, segmento e comunicação de réguas contínuas, apoiando a alocação do orçamento de marketing.</li>
+                        <li>Consistência dos indicadores garantida pelo módulo de taxonomia, pelas regras de negócio integradas ao painel e pela conferência diária contra a fonte oficial.</li>
+                        <li>Rotina diária automatizada em produção, com cache aquecido após a carga e após cada deploy e suíte automatizada barrando regressões antes da publicação.</li>
+                    </ul>
+                </article>
+
+                <article class="estudo__bloco">
+                    <h3>Aprendizados principais</h3>
+                    <ul>
+                        <li>Em analytics executivo, um número silenciosamente defasado ou vazio destrói mais confiança do que um erro explícito: cache defensivo e paridade real são parte do produto.</li>
+                        <li>Limites reais de infraestrutura gerenciada — paginação de API, tempo de execução serverless, tamanho de item em cache, limite de taxa por conta e espaço em disco — exigem desenho deliberado desde o datamart.</li>
+                        <li>Times de agentes de IA entregam software de produção quando há papéis bem definidos, contexto enxuto, revisão cruzada entre modelos diferentes e checagens automatizadas antes de cada entrega.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao" id="stack" aria-labelledby="stack-titulo">
+            <div class="secao__cabeca">
+                <h2 id="stack-titulo">Stack utilizada</h2>
+            </div>
+
+            <dl class="ferramentas">
+                <div>
+                    <dt>Aplicação e interface</dt>
+                    <dd>TypeScript, Next.js (App Router e Server Components), React, Tailwind CSS e Recharts.</dd>
+                </div>
+                <div>
+                    <dt>Dados e armazenamento</dt>
+                    <dd>PostgreSQL no Supabase (camadas raw, staging e analytics, funções de agregação e paginação keyset) e Google BigQuery.</dd>
+                </div>
+                <div>
+                    <dt>Automação e hospedagem</dt>
+                    <dd>Vercel (hospedagem e disparo agendado) e GitHub Actions (ingestão diária, atribuição, backfill e aquecimento de cache).</dd>
+                </div>
+                <div>
+                    <dt>Segurança e acesso</dt>
+                    <dd>Supabase Auth com validação de domínio corporativo, allowlist administrativa, Row Level Security no PostgreSQL e proteção anti-bot.</dd>
+                </div>
+                <div>
+                    <dt>Testes e qualidade</dt>
+                    <dd>Vitest para testes unitários, Playwright para testes ponta a ponta em navegador isolado, ESLint e checagem estrita de tipos.</dd>
+                </div>
+                <div>
+                    <dt>Processo com agentes de IA</dt>
+                    <dd>Claude Code, Codex CLI, Google Antigravity e OpenCode orquestrados no Maestri, com grafo de código no graphify.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="contato" id="contato" aria-labelledby="contato-titulo">
+            <h2 id="contato-titulo">Vamos conversar sobre dados e IA nos seus processos</h2>
+            <p>Respondo mais rápido por e-mail e pelo LinkedIn.</p>
+            <a class="contato__email" href="mailto:comercial.danielsantos@gmail.com">comercial.danielsantos@gmail.com</a>
+            <ul class="contato__links">
+                <li><a href="../../">Voltar ao portfólio</a></li>
+                <li><a href="https://www.linkedin.com/in/danielsouza-data/" rel="me noopener" target="_blank">LinkedIn</a></li>
+                <li><a href="https://github.com/danielsouza-data" rel="me noopener" target="_blank">GitHub</a></li>
+                <li><a href="../../docs/daniel-souza-curriculo-pt.pdf" download>Currículo em português (PDF)</a></li>
+                <li><a href="../../docs/daniel-souza-resume-en.pdf" download hreflang="en" lang="en">Résumé in English (PDF)</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>Daniel Souza dos Santos, São Paulo.</p>
+        <p><a href="../../#projetos">Voltar para os projetos</a> · <a href="https://github.com/danielsouza-data/danielsouza-data.github.io">Ver o código do portfólio</a></p>
+        <p class="rodape__visitas" data-visitas data-visitas-src="../../assets/data/visitas.json" hidden><span data-visitas-total></span> · contagem sem cookies pelo <a href="https://www.goatcounter.com/">GoatCounter</a></p>
+    </footer>
+
+    <a class="botao voltar" href="#topo">Voltar ao topo</a>
+
+    <script src="../../assets/js/site.js" defer></script>
+    <script data-goatcounter="https://danielsouza.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+
+</html>

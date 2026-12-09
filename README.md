@@ -6,7 +6,8 @@ Site estático em HTML, CSS e JavaScript puros, sem etapa de build. O GitHub Pag
 
 ## Estrutura
 
-- `index.html`: página única com abertura, projetos, trajetória, textos do LinkedIn, ferramentas, formação e contato.
+- `index.html`: página inicial com abertura, projetos, trajetória, textos do LinkedIn, ferramentas, formação e contato.
+- `casos/painel-crm/index.html`: estudo de caso completo do painel executivo de CRM e atribuição (sem dados confidenciais).
 - `assets/css/site.css`: estilos. O tema escuro é o padrão; o claro entra com `data-theme="light"` no `<html>`.
 - `assets/js/site.js`: detalhe dos cargos na trajetória, botão de tema e "Voltar ao topo".
 - `assets/img/`: avatar em pixel art.

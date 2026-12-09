@@ -674,6 +674,10 @@ button.cargo__linha:hover .cargo__barra {
     list-style: disc;
 }
 
+.caso__acao {
+    margin-top: 1.75rem;
+}
+
 @media (min-width: 56.25rem) {
     .fluxo {
         grid-template-columns: repeat(5, 1fr);
@@ -691,6 +695,143 @@ button.cargo__linha:hover .cargo__barra {
     .caso__corpo {
         grid-template-columns: 1fr 1.35fr 1.15fr;
         gap: 2.5rem;
+    }
+}
+
+/* ---------- Estudo de caso ---------- */
+
+.abertura--estudo {
+    padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.abertura--estudo .abertura__texto {
+    max-width: 58rem;
+}
+
+.abertura--estudo .abertura__resumo {
+    max-width: 46rem;
+}
+
+.estudo__capa {
+    display: block;
+    width: 100%;
+    max-width: 54rem;
+    height: auto;
+    margin-top: 2rem;
+    border: 1px solid var(--grade);
+    border-radius: 4px;
+}
+
+.estudo__grade {
+    display: grid;
+    gap: 2rem;
+}
+
+.estudo__bloco {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: 1.35rem 1.5rem;
+    background: var(--papel-alto);
+    border: 1px solid var(--grade);
+    border-radius: 4px;
+}
+
+.estudo__bloco h3,
+.estudo__decisao h3,
+.arquitetura__camada h3 {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+}
+
+.estudo__bloco p,
+.estudo__bloco ul,
+.estudo__decisao p,
+.arquitetura__camada p,
+.arquitetura__camada ul {
+    color: var(--tinta-suave);
+}
+
+.estudo__bloco ul,
+.arquitetura__camada ul {
+    display: grid;
+    gap: 0.45rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+}
+
+.arquitetura {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+
+.arquitetura__camada {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--papel-alto);
+    border: 1px solid var(--grade);
+    border-left: 3px solid var(--azul);
+    border-radius: 4px;
+}
+
+.arquitetura__camada--destaque {
+    border-left-color: var(--amarelo);
+}
+
+.arquitetura__rotulo {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--nome);
+}
+
+.estudo__decisoes {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.estudo__decisao {
+    display: grid;
+    align-content: start;
+    gap: 0.65rem;
+    padding: 1.35rem 1.5rem;
+    border-top: 1px solid var(--grade);
+    background: var(--papel-alto);
+    border: 1px solid var(--grade);
+    border-radius: 4px;
+}
+
+.estudo__nota {
+    margin-top: 1.75rem;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--amarelo);
+    background: var(--papel-alto);
+    color: var(--tinta-suave);
+    font-size: 0.95rem;
+}
+
+@media (min-width: 56.25rem) {
+    .abertura--estudo {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .estudo__grade {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .arquitetura {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .estudo__decisoes {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
@@ -1121,14 +1262,14 @@ button.cargo__linha:hover .cargo__barra {
     }
 
     /* Blocos entram quando chegam à tela */
-    .anima :is(.secao__cabeca, .caso, .legenda, .ferramentas > div, .textos li, .textos__mais, .formacao__grau, .formacao__cursos > div, .contato > *) {
+    .anima :is(.secao__cabeca, .caso, .legenda, .ferramentas > div, .textos li, .textos__mais, .formacao__grau, .formacao__cursos > div, .contato > *, .estudo__bloco, .estudo__decisao, .arquitetura__camada) {
         opacity: 0;
         transform: translateY(1.5rem);
         transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
         transition-delay: calc(var(--d, 0) * 80ms);
     }
 
-    .anima :is(.secao__cabeca, .caso, .legenda, .ferramentas > div, .textos li, .textos__mais, .formacao__grau, .formacao__cursos > div, .contato > *).is-visto {
+    .anima :is(.secao__cabeca, .caso, .legenda, .ferramentas > div, .textos li, .textos__mais, .formacao__grau, .formacao__cursos > div, .contato > *, .estudo__bloco, .estudo__decisao, .arquitetura__camada).is-visto {
         opacity: 1;
         transform: none;
     }
@@ -1251,7 +1392,7 @@ button.cargo__linha:hover .cargo__barra {
         animation-timing-function: ease;
     }
 
-    .anima :is(.secao__cabeca, .caso, .legenda, .ferramentas > div, .textos li, .textos__mais, .formacao__grau, .formacao__cursos > div, .contato > *),
+    .anima :is(.secao__cabeca, .caso, .legenda, .ferramentas > div, .textos li, .textos__mais, .formacao__grau, .formacao__cursos > div, .contato > *, .estudo__bloco, .estudo__decisao, .arquitetura__camada),
     .anima .fluxo li,
     .pronto .voltar {
         transform: none;

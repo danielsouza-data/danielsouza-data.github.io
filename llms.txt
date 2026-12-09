@@ -27,7 +27,7 @@ Os projetos próprios são desenvolvidos com times de agentes de IA em papéis s
 
 ## Projetos na Cogna Educação
 
-- [Painel executivo de CRM e atribuição (2026)](https://danielsouza-data.github.io/#projetos): painel em produção para a liderança da Central de Relacionamento da Cogna. Junta a API de mensageria (e-mail, SMS, WhatsApp e push) com o funil de captação no BigQuery, em camadas raw, staging e analytics (PostgreSQL), e atribui conversões ao CRM por último clique em 7 dias e toques assistidos. Next.js, Supabase, BigQuery, cerca de 1.350 testes unitários e 107 E2E. Acabou com o cruzamento manual dos dados de captação.
+- [Painel executivo de CRM e atribuição (2026)](https://danielsouza-data.github.io/casos/painel-crm/): estudo de caso completo do painel em produção para a liderança da Central de Relacionamento da Cogna. Junta a API de mensageria (e-mail, SMS, WhatsApp e push) com o funil de captação no BigQuery, em camadas raw, staging e analytics (PostgreSQL), e atribui conversões ao CRM em janela móvel (último clique e toques assistidos). Next.js, Supabase, BigQuery, automação via Vercel e GitHub Actions, desenvolvido com time de agentes de IA sob revisão cruzada e aprovação humana. Acabou com o cruzamento manual dos dados de captação.
 - [Dashboard integrado de CRM multicanal (2025)](https://danielsouza-data.github.io/#projetos): dados de e-mail, SMS e WhatsApp em camadas no BigQuery e funil em Power BI por período, canal e persona. Reduziu o tempo de análise da equipe de marketing.
 
 ## Trajetória
